@@ -114,5 +114,5 @@ app.delete('/api/applications/:id', requireAuth, (req, res) => {
 app.listen(PORT, () => {
   console.log(`🚀 Ритмикс запущен: http://localhost:${PORT}`);
   console.log(`🔐 Админка: http://localhost:${PORT}/admin/login.html`);
-console.log(`   Логин: admin / Пароль: 28251722nd?!`);
+console.log(`   Логин: admin / Пароль: ritmix123`);
 });
