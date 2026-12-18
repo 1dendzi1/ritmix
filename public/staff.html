@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Преподаватели — Ритмикс</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a href="/" class="logo">РИТМИКС</a>
+    <div class="nav-links">
+      <a href="/">Главная</a>
+      <a href="/staff.html" class="active">Преподаватели</a>
+      <a href="/contacts.html">Контакты</a>
+    </div>
+  </nav>
+</header>
+
+<section>
+  <h2 class="section-title">Наши <span>преподаватели</span></h2>
+  <div class="grid" id="staffGrid">
+    <p style="color:var(--muted)">Загрузка...</p>
+  </div>
+</section>
+
+<footer>© 2026 Ритмикс — танцевальная студия</footer>
+
+<script>
+fetch('/api/staff').then(r => r.json()).then(rows => {
+  const grid = document.getElementById('staffGrid');
+  if (!rows.length) {
+    grid.innerHTML = '<p style="color:var(--muted)">Пока нет данных о преподавателях</p>';
+    return;
+  }
+  grid.innerHTML = rows.map(s => `
+    <div class="card">
+      <div class="pos">${s.position || 'Преподаватель'}</div>
+      <h3>${s.full_name}</h3>
+      <span class="phone">${s.phone}</span>
+    </div>`).join('');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ритмикс — танцевальная студия</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a href="/" class="logo">РИТМИКС</a>
+    <div class="nav-links">
+      <a href="/" class="active">Главная</a>
+      <a href="/staff.html">Преподаватели</a>
+      <a href="/contacts.html">Контакты</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>РИТМИКС</h1>
+  <p>Танцевальная студия, где рождается энергия движения. Хип-хоп, брейк-данс, вог, латина — найди свой стиль.</p>
+  <a href="/schedule.html" class="btn">Смотреть расписание</a>
+</section>
+
+<section>
+  <h2 class="section-title">Наши <span>направления</span></h2>
+  <div class="grid">
+    <div class="card"><h3>🔥 Хип-хоп</h3><p>Современный уличный стиль, драйв и свобода.</p></div>
+    <div class="card"><h3>💥 Брейк-данс</h3><p>Акробатика, сила и бит.</p></div>
+    <div class="card"><h3>✨ Вог</h3><p>Эстетика, грация и мода.</p></div>
+    <div class="card"><h3>🌶️ Латина</h3><p>Страсть, ритм и пластика.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Хочешь <span>начать?</span></h2>
+  <form class="form" id="appForm">
+    <input type="text" name="name" placeholder="Ваше имя" required>
+    <input type="tel" name="phone" placeholder="Телефон" required>
+    <textarea name="message" placeholder="Комментарий (необязательно)"></textarea>
+    <button type="submit" class="btn">Записаться на занятие</button>
+  </form>
+</section>
+
+<footer>© 2026 Ритмикс — танцевальная студия</footer>
+
+<div class="toast" id="toast"></div>
+<script src="/js/main.js"></script>
+<script>
+document.getElementById('appForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const res = await fetch('/api/applications', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(Object.fromEntries(fd))
+  });
+  const data = await res.json();
+  if (res.ok) { showToast('Заявка отправлена! Мы свяжемся с вами.'); e.target.reset(); }
+  else showToast(data.error || 'Ошибка', true);
+});
+</script>
+</body>
+</html>

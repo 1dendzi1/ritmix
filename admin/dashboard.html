@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Админка — Ритмикс</title>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+  .admin-wrap { max-width: 1100px; margin: 0 auto; padding: 24px; }
+  .tabs { display: flex; gap: 8px; margin: 24px 0; flex-wrap: wrap; }
+  .tab {
+    padding: 10px 20px; border-radius: 10px; cursor: pointer;
+    background: var(--card); border: 1px solid #262632; font-weight: 600;
+  }
+  .tab.active { background: var(--neon); color: #000; border-color: var(--neon); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .row { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #222; flex-wrap: wrap; }
+  .row .info { flex: 1; min-width: 200px; }
+  .row button { padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; }
+  .btn-del { background: #ff2e93; color: #fff; }
+  .btn-edit { background: #444; color: #fff; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; }
+  .logout { background: #333; color: #fff; padding: 8px 16px; border-radius: 8px; border: none; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="admin-wrap">
+  <div class="topbar">
+    <h2 class="logo">РИТМИКС — АДМИНКА</h2>
+    <button class="logout" onclick="logout()">Выйти</button>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="staff">Работники</div>
+    <div class="tab" data-tab="apps">Заявки</div>
+  </div>
+
+  <!-- Работники -->
+  <div class="panel active" id="panel-staff">
+    <form class="form" id="staffForm" style="max-width:none;flex-direction:row;flex-wrap:wrap">
+      <input type="text" name="full_name" placeholder="ФИО" required style="flex:1;min-width:180px">
+      <input type="tel" name="phone" placeholder="Телефон" required style="flex:1;min-width:180px">
+      <input type="text" name="position" placeholder="Должность (необяз.)" style="flex:1;min-width:150px">
+      <button type="submit" class="btn" style="margin:0">Добавить</button>
+    </form>
+    <div id="staffList" style="margin-top:20px"></div>
+  </div>
+
+  <!-- Заявки -->
+  <div class="panel" id="panel-apps">
+    <div id="appsList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/js/main.js"></script>
+<script src="/admin/admin.js"></script>
+</body>
+</html>
